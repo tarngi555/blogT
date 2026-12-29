@@ -1,43 +1,30 @@
+/* blogT design tokens: minimal Thai editorial */
 :root {
-  /* Brand Palette from Reference */
+  /* Brand palette (assets/color-palette.png) */
   --color-forest: #164030;
   --color-forest-rgb: 22, 64, 48;
   --color-golden: #D09020;
-  --color-golden-rgb: 208, 144, 32;
   --color-cream: #F0F0E0;
-  --color-cream-rgb: 240, 240, 224;
   --color-ivory: #F0E0D0;
-  --color-ivory-rgb: 240, 224, 208;
   --color-beige: #E0C090;
-  --color-beige-rgb: 224, 192, 144;
   --color-white: #FFFFFF;
-  --color-white-rgb: 255, 255, 255;
 
-  /* Functional Semantics */
-  --bg-primary: var(--color-cream);
-  --bg-secondary: var(--color-ivory);
-  --bg-surface: var(--color-white);
-  --bg-dark: var(--color-forest);
-  --bg-accent: var(--color-golden);
-  --bg-tint: rgba(var(--color-beige-rgb), 0.35);
+  /* Roles. Ratios are text contrast against --bg. */
+  --bg: var(--color-cream);
+  --ink: var(--color-forest);          /* 10:1 */
+  --ink-muted: #4C6657;                /* 5.4:1 */
+  --gold: var(--color-golden);         /* 2.4:1, so ornaments and rules only, never text */
+  --gold-ink: #8F620E;                 /* 4.6:1, golden text */
+  --rule: rgba(var(--color-forest-rgb), 0.14);
+  --underline: rgba(var(--color-forest-rgb), 0.35);
+  --placeholder: var(--color-ivory);   /* behind images while they load */
 
-  --text-primary: var(--color-forest);
-  --text-muted: rgba(var(--color-forest-rgb), 0.72);
-  --text-faint: rgba(var(--color-forest-rgb), 0.48);
-  --text-inverse: var(--color-cream);
-  --text-accent: var(--color-golden);
-
-  --border-subtle: rgba(var(--color-forest-rgb), 0.12);
-  --border-medium: rgba(var(--color-forest-rgb), 0.22);
-  --border-beige: var(--color-beige);
-  --border-accent: var(--color-golden);
-
-  /* Typography */
-  --font-serif: 'Newsreader', 'Playfair Display', Georgia, serif;
+  /* Type */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --font-thai: 'Noto Serif Thai', Thonburi, serif;
 
-  /* Fluid Spacing */
+  /* Space */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -48,22 +35,16 @@
   --space-4xl: 6rem;
 
   /* Layout */
-  --container-max: 1200px;
-  --container-narrow: 840px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-full: 9999px;
+  --container-max: 1120px;
+  --measure: 40rem;                    /* article text column, about 70 characters */
+  --gutter: clamp(1.25rem, 4vw, 2rem);
 
-  /* Elevation & Shadows */
-  --shadow-subtle: 0 2px 8px rgba(var(--color-forest-rgb), 0.04);
-  --shadow-card: 0 8px 24px -4px rgba(var(--color-forest-rgb), 0.08);
-  --shadow-float: 0 20px 40px -10px rgba(var(--color-forest-rgb), 0.12);
-  --shadow-dropdown: 0 12px 32px rgba(var(--color-forest-rgb), 0.15);
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration: 180ms;
 
-  /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-smooth: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Four-petal ornament after the Thai prajam yam (ประจำยาม) motif */
+  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D09020'%3E%3Cpath d='M12 1.2C14.7 4.3 15 7.6 12 10.3 9 7.6 9.3 4.3 12 1.2Z'/%3E%3Cpath transform='rotate(90 12 12)' d='M12 1.2C14.7 4.3 15 7.6 12 10.3 9 7.6 9.3 4.3 12 1.2Z'/%3E%3Cpath transform='rotate(180 12 12)' d='M12 1.2C14.7 4.3 15 7.6 12 10.3 9 7.6 9.3 4.3 12 1.2Z'/%3E%3Cpath transform='rotate(270 12 12)' d='M12 1.2C14.7 4.3 15 7.6 12 10.3 9 7.6 9.3 4.3 12 1.2Z'/%3E%3Ccircle cx='12' cy='12' r='1.45'/%3E%3Ccircle cx='16.6' cy='7.4' r='1.05'/%3E%3Ccircle cx='16.6' cy='16.6' r='1.05'/%3E%3Ccircle cx='7.4' cy='16.6' r='1.05'/%3E%3Ccircle cx='7.4' cy='7.4' r='1.05'/%3E%3C/svg%3E");
+  /* Simpler version for sizes under 20px */
+  --ornament-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D09020'%3E%3Cpath d='M12 1C15.2 4.4 15.4 7.9 12 10.8 8.6 7.9 8.8 4.4 12 1Z'/%3E%3Cpath transform='rotate(90 12 12)' d='M12 1C15.2 4.4 15.4 7.9 12 10.8 8.6 7.9 8.8 4.4 12 1Z'/%3E%3Cpath transform='rotate(180 12 12)' d='M12 1C15.2 4.4 15.4 7.9 12 10.8 8.6 7.9 8.8 4.4 12 1Z'/%3E%3Cpath transform='rotate(270 12 12)' d='M12 1C15.2 4.4 15.4 7.9 12 10.8 8.6 7.9 8.8 4.4 12 1Z'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3C/svg%3E");
 }
