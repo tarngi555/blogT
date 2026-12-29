@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@source "../components";
+@custom-variant dark (&:is(.dark *));
+:root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #20221e; background: #f7f7f2; --background: #f7f7f2; --foreground: #20221e; --primary: #20221e; --primary-foreground: #fff; --border: #dfe1d8; --ring: #6b7658; --radius: .75rem; }
+@theme inline { --color-background: var(--background); --color-foreground: var(--foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-border: var(--border); --color-ring: var(--ring); }
+body { margin: 0; } button { cursor: pointer; } button:focus-visible, a:focus-visible { outline: 3px solid #7b8868; outline-offset: 5px; } ::selection { background: #d9e1c8; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
